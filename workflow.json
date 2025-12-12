@@ -1,0 +1,145 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-12T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Input",
+        "nodeCategory": "input",
+        "description": "User enters problem statement and selects usage tier",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "manager",
+        "type": "agent",
+        "label": "Cost Estimation Coordinator",
+        "nodeCategory": "agent",
+        "description": "Coordinates architecture design, component mapping, and cost calculation",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "arch_planner",
+        "type": "agent",
+        "label": "Architecture Planner Agent",
+        "nodeCategory": "agent",
+        "description": "Designs optimal agent architecture based on problem statement",
+        "position": { "x": 900, "y": 100 }
+      },
+      {
+        "id": "comp_mapper",
+        "type": "agent",
+        "label": "Component Mapper Agent",
+        "nodeCategory": "agent",
+        "description": "Maps architecture to Lyzr pricing components",
+        "position": { "x": 900, "y": 200 }
+      },
+      {
+        "id": "cost_calc",
+        "type": "agent",
+        "label": "Cost Calculator Agent",
+        "nodeCategory": "agent",
+        "description": "Calculates itemized and total costs",
+        "position": { "x": 900, "y": 300 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Cost Report",
+        "nodeCategory": "end",
+        "description": "Complete cost analysis with breakdown and recommendations",
+        "position": { "x": 1300, "y": 200 }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "manager",
+        "label": "Problem statement"
+      },
+      {
+        "source": "manager",
+        "target": "arch_planner",
+        "label": "Design architecture"
+      },
+      {
+        "source": "manager",
+        "target": "comp_mapper",
+        "label": "Map components"
+      },
+      {
+        "source": "manager",
+        "target": "cost_calc",
+        "label": "Calculate costs"
+      },
+      {
+        "source": "manager",
+        "target": "output",
+        "label": "Aggregated report"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693ba89b1a5f30753c13c75b",
+      "node_id": "manager",
+      "name": "Cost Estimation Coordinator",
+      "description": "Coordinates the architecture design, component mapping, and cost calculation workflow",
+      "agent_role": "Workflow Orchestrator",
+      "agent_goal": "Coordinate the complete cost estimation process",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_manager": true,
+      "has_knowledge_base": false,
+      "created_at": "2025-12-12T00:00:00Z"
+    },
+    {
+      "agent_id": "693ba88a11f992bd361d14bd",
+      "node_id": "arch_planner",
+      "name": "Architecture Planner Agent",
+      "description": "Analyzes problem statement to design optimal agent architecture",
+      "agent_role": "Architecture Designer",
+      "agent_goal": "Design an optimal, cost-efficient agent architecture",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.4,
+      "top_p": 1,
+      "is_manager": false,
+      "has_knowledge_base": false,
+      "created_at": "2025-12-12T00:00:00Z"
+    },
+    {
+      "agent_id": "693ba88a1a5f30753c13c75a",
+      "node_id": "comp_mapper",
+      "name": "Component Mapper Agent",
+      "description": "Maps designed architecture to specific Lyzr Action components",
+      "agent_role": "Component Mapping Specialist",
+      "agent_goal": "Map the designed architecture to Lyzr's specific pricing components",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_manager": false,
+      "has_knowledge_base": false,
+      "created_at": "2025-12-12T00:00:00Z"
+    },
+    {
+      "agent_id": "693ba88a9188cfbc911c5c72",
+      "node_id": "cost_calc",
+      "name": "Cost Calculator Agent",
+      "description": "Calculates itemized and total costs using Lyzr pricing",
+      "agent_role": "Cost Calculation Specialist",
+      "agent_goal": "Calculate precise, itemized costs for the proposed architecture",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.2,
+      "top_p": 1,
+      "is_manager": false,
+      "has_knowledge_base": false,
+      "created_at": "2025-12-12T00:00:00Z"
+    }
+  ]
+}
